@@ -55,7 +55,9 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         FORUM,
         CROWDIN,
         COMMUNITY,
-        SOURCE_CODE;
+        SOURCE_CODE,
+        CHECK_FOR_UPDATES,
+        BASED_ON_EXTERAGRAM;
 
         val id: Int = ordinal + 1
     }
@@ -95,6 +97,11 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(uButton(PreferenceItem.OTHER_CATEGORY, getString(R.string.LocalOther), R.drawable.msg_fave, linkAlias = "other"))
         items.add(UItem.asShadow())
 
+        if (!BuildVars.PM_BUILD) {
+            items.add(uButton(PreferenceItem.CHECK_FOR_UPDATES, getString(R.string.ForkCheckForUpdates), R.drawable.msg_retry))
+            items.add(UItem.asShadow())
+        }
+
         items.add(UItem.asHeader(getString(R.string.Links)))
         val community = findCommunity()
         val linkedPeers = community?.let { messagesController.getChatFull(it.id)?.linked_peers }
@@ -108,7 +115,8 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 .setLinkAlias("chat", this)
         )
         items.add(uButton(PreferenceItem.CROWDIN, getString(R.string.Crowdin), R.drawable.msg_translate, "Crowdin", linkAlias = "crowdin"))
-        items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.SourceCode), R.drawable.msg_delete, "GitHub", showDivider = false, linkAlias = "sourceCode"))
+        items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.SourceCode), R.drawable.msg_delete, "GitHub", linkAlias = "sourceCode"))
+        items.add(uButton(PreferenceItem.BASED_ON_EXTERAGRAM, getString(R.string.ForkBasedOnExteraGram), R.drawable.msg_info, showDivider = false))
         items.add(UItem.asShadow())
     }
 
@@ -116,7 +124,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         if (item.id <= 0 || item.id > PreferenceItem.entries.size) return
         val clickedItem = PreferenceItem.entries[item.id - 1]
         when (clickedItem) {
-            PreferenceItem.HEADER_CELL -> if (!BuildVars.PM_BUILD) (parentActivity as? LaunchActivity)?.checkAppUpdate(true)
+            PreferenceItem.HEADER_CELL, PreferenceItem.CHECK_FOR_UPDATES -> if (!BuildVars.PM_BUILD) (parentActivity as? LaunchActivity)?.checkAppUpdate(true)
             PreferenceItem.GENERAL_CATEGORY -> presentFragment(GeneralPreferencesActivity())
             PreferenceItem.APPEARANCE_CATEGORY -> presentFragment(AppearancePreferencesActivity())
             PreferenceItem.CHATS_CATEGORY -> presentFragment(ChatsPreferencesActivity())
@@ -133,7 +141,8 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 }
             }
             PreferenceItem.CROWDIN -> Browser.openUrl(parentActivity, "https://crowdin.com/project/exteralocales")
-            PreferenceItem.SOURCE_CODE -> Browser.openUrl(parentActivity, "https://github.com/exteraSquad/exteraGram")
+            PreferenceItem.SOURCE_CODE -> Browser.openUrl(parentActivity, "https://github.com/S1qwy/exteraGram")
+            PreferenceItem.BASED_ON_EXTERAGRAM -> Browser.openUrl(parentActivity, "https://github.com/exteraSquad/exteraGram")
         }
     }
 
