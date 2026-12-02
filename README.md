@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/S1qwy/exteraGram/releases/latest">Download the latest APK</a>
+  <a href="https://github.com/S1qwy/exteraGram/releases/latest">Download the latest Full APK for ARM64</a>
 </p>
 
 ## What it adds
@@ -55,10 +55,10 @@ ARM build. `beta` is a universal ARM build with beta naming.
    The signing alias is `s1qwy-release`. Keep the same keystore for subsequent app releases.
 4. Build:
    ```bash
-   ./gradlew :TMessagesProj:assembleLiteArm64Release
+   ./gradlew :TMessagesProj:assembleFullArm64Release
    ```
    The APK appears in `TMessagesProj/build/outputs/apk/`. Other variants follow the same pattern:
-   `assembleFullArm64Release`, `assembleFullAfatRelease`, `assembleFullBetaDebug`.
+   `assembleLiteArm64Release`, `assembleFullAfatRelease`, `assembleFullBetaDebug`.
 
 A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a prebuilt plugin
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
