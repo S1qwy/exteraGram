@@ -25,11 +25,22 @@ foreach(shim
     list(GET shim_parts 1 shim_target)
     set(shim_source "${CMAKE_HOME_DIRECTORY}/${shim_target}")
     set(shim_destination "${WEBRTC_SHIMS}/${shim_link}")
-    if (CMAKE_HOST_WIN32)
-        # A regular Windows account can copy these include trees without symlink privileges.
-        file(COPY "${shim_source}/" DESTINATION "${shim_destination}" PATTERN ".git" EXCLUDE)
-    elseif (NOT EXISTS "${shim_destination}")
-        file(CREATE_LINK "${shim_source}" "${shim_destination}" SYMBOLIC)
+    if (NOT EXISTS "${shim_destination}")
+        if (CMAKE_HOST_WIN32)
+            # Junctions preserve header identity for #pragma once without symlink privileges.
+            file(TO_NATIVE_PATH "${shim_source}" shim_native_source)
+            file(TO_NATIVE_PATH "${shim_destination}" shim_native_destination)
+            execute_process(
+                    COMMAND cmd.exe /d /c mklink /J "${shim_native_destination}" "${shim_native_source}"
+                    RESULT_VARIABLE shim_result
+                    OUTPUT_QUIET
+                    ERROR_VARIABLE shim_error)
+            if (NOT shim_result EQUAL 0)
+                message(FATAL_ERROR "Could not create WebRTC junction ${shim_destination}: ${shim_error}")
+            endif()
+        else()
+            file(CREATE_LINK "${shim_source}" "${shim_destination}" SYMBOLIC)
+        endif()
     endif()
 endforeach()
 
