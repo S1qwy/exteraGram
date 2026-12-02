@@ -20,7 +20,6 @@ import android.os.Build;
 
 import com.exteragram.messenger.utils.AppUtils;
 
-import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 
@@ -92,6 +91,9 @@ public final class AppIcon {
     }
 
     public boolean isAvailable() {
+        if (!isDefault() && AUTHOR_SELF.equalsIgnoreCase(authorUsername)) {
+            return false;
+        }
         if (AVAILABILITY_WINTER.equals(availability)) {
             return AppUtils.isWinter();
         }
@@ -102,15 +104,15 @@ public final class AppIcon {
     }
 
     public int getBackground() {
-        return isDefault() && BuildVars.isBetaApp() ? R.mipmap.ic_launcher_beta_background : background;
+        return isDefault() ? android.R.color.transparent : background;
     }
 
     public boolean isBackgroundColor() {
-        return backgroundIsColor && !(isDefault() && BuildVars.isBetaApp());
+        return isDefault() || backgroundIsColor;
     }
 
     public int getForeground() {
-        return isDefault() && BuildVars.isBetaApp() ? R.mipmap.ic_launcher_beta_foreground : foreground;
+        return isDefault() ? R.drawable.fork_launcher : foreground;
     }
 
     public CharSequence getTitle() {

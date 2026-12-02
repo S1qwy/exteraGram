@@ -1625,6 +1625,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         final boolean followsAppLanguage = TranslatorUtils.isSendTargetLanguageFollowApp();
         final ArrayList<String> recentLanguages = TranslatorUtils.getRecentSendTargetLanguages();
         final ArrayList<TranslateController.Language> allLanguages = TranslateController.getLanguages();
+        final int topRows = list.getChildCount();
 
         if (!followsAppLanguage && !TextUtils.isEmpty(to_lang)) {
             addChecked(o, list, true, TranslateAlert2.capitalFirst(TranslateAlert2.languageName(to_lang)), null);
@@ -1804,6 +1805,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
     private int requestId = -1;
+    private Runnable aiFallbackCancel;
 
     private boolean loading;
     private TLRPC.TL_messages_composeMessageWithAI[] lastRequest = new TLRPC.TL_messages_composeMessageWithAI[3];

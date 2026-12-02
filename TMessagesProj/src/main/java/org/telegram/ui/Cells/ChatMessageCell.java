@@ -26223,7 +26223,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (nameLayout != null) {
             x += nameLayoutWidth;
         }
-        if (currentNameStatus != null && viaNameWidth <= 0) {
+        if (drawNameStatus) {
             x += dp(4 + 12 + 4);
         }
         if (adminLayout != null) {

@@ -475,7 +475,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
             drawSpam = isSpamMarked(user);
             drawCheck = !drawSpam && user.verified;
             drawPremium = !drawSpam && !savedMessages && MessagesController.getInstance(currentAccount).isPremiumUser(user);
-            updateStatus(drawCheck, user, null, false);
+            updateStatus(drawCheck, drawSpam ? null : BadgesController.INSTANCE.getBadge(user), user, null, false);
             if (drawSpam) {
                 Theme.dialogs_spamDrawable.checkText();
             }
@@ -813,7 +813,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
         return user != null && encryptedChat == null && !savedMessages && MessagesController.getInstance(currentAccount).isDialogSpam(user.id);
     }
 
-    public void updateStatus(boolean verified, TLRPC.User user, TLRPC.Chat chat, boolean animated) {
+    public void updateStatus(boolean verified, BadgeDTO badge, TLRPC.User user, TLRPC.Chat chat, boolean animated) {
         statusDrawable.center = LocaleController.isRTL;
         if (isSpamMarked(user)) {
             statusDrawable.set((Drawable) null, animated);

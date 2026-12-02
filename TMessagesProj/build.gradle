@@ -415,6 +415,7 @@ dependencies {
         exclude group: 'ru.noties', module: 'jlatexmath-android'
     }
 
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
     api project(':TMessagesProj_Modules:webrtc')
     api 'androidx.media3:media3-exoplayer:1.11.1'
     api 'androidx.media3:media3-exoplayer-dash:1.11.1'

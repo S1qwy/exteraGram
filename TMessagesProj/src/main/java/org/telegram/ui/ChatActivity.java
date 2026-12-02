@@ -448,7 +448,8 @@ public class ChatActivity extends BaseFragment implements
         ChatActivityInterface,
         FloatingDebugProvider,
         InstantCameraViewBase.Delegate,
-        FactorAnimator.Target
+        FactorAnimator.Target,
+        ForwardContext
 {
     private final static boolean PULL_DOWN_BACK_FRAGMENT = false;
     private final static boolean DISABLE_PROGRESS_VIEW = true;
@@ -3515,7 +3516,7 @@ public class ChatActivity extends BaseFragment implements
 
 
         agentBotChat = dialog_id > 0 && AppGlobalConfig.getInstance(currentAccount).agentBotIds.contains(dialog_id);
-        themeDelegate = parentThemeDelegate != null ? parentThemeDelegate : new ThemeDelegate();
+        themeDelegate = parentThemeDelegate != null ? parentThemeDelegate : new ThemeDelegate(this);
         if (themeDelegate.isThemeChangeAvailable(false)) {
             observersGroup.addGlobal(NotificationCenter.needSetDayNightTheme);
         }
@@ -38640,6 +38641,11 @@ public class ChatActivity extends BaseFragment implements
         backPressedHidesPopup = false;
         onBackPressed(false);
         return backPressedHidesPopup ? chatActivityEnterView.popupBackHandler : null;
+    }
+
+    public float getScrimDim() {
+        if (scrimBlurBitmap != null) return scrimViewProgress * .2f;
+        return scrimPaintAlpha * (scrimView != null ? scrimViewAlpha : 1f);
     }
 
     @Override

@@ -813,45 +813,6 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
                 }
             }
         } else {
-            if (includeMyGiftsOption && type == TYPE_TRANSFER) {
-                if (myGiftsIcon == null) {
-                    final Drawable drawable = getContext().getResources().getDrawable(R.drawable.filled_gift_send).mutate();
-                    drawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_featuredStickers_buttonText, resourcesProvider), PorterDuff.Mode.SRC_IN));
-                    final CombinedDrawable icon = new CombinedDrawable(Theme.createCircleDrawable(dp(40), Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)), drawable);
-                    icon.setIconSize(dp(24), dp(24));
-                    myGiftsIcon = icon;
-                }
-                items.add(Item.asCustomUser(5, myGiftsIcon, getString(R.string.Gift2MoveToMyGifts), ""));
-            }
-            if (includeTonOption && type == TYPE_TRANSFER && MessagesController.getInstance(currentAccount).config.walletAvailable.get()) {
-                if (myWalletIcon == null) {
-                    final Drawable drawable = getContext().getResources().getDrawable(R.drawable.filled_wallet_move).mutate();
-                    drawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_featuredStickers_buttonText, resourcesProvider), PorterDuff.Mode.SRC_IN));
-                    final CombinedDrawable icon = new CombinedDrawable(Theme.createCircleDrawable(dp(40), Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)), drawable);
-                    icon.setIconSize(dp(24), dp(24));
-                    myWalletIcon = icon;
-                }
-                final String walletAddress = GramWallet.getInstance(currentAccount).getAddress();
-                final CharSequence walletSubtitle;
-                if (tonDays > 0) {
-                    walletSubtitle = formatPluralString("Gift2ExportTONUnlocksIn", tonDays);
-                } else if (walletAddress != null && walletAddress.length() >= 20) {
-                    walletSubtitle = formatAddressChips(walletAddress, Theme.getColor(Theme.key_dialogTextGray3, resourcesProvider));
-                } else {
-                    walletSubtitle = "";
-                }
-                items.add(Item.asCustomUser(4, myWalletIcon, getString(R.string.Gift2MoveToMyWallet), walletSubtitle));
-            }
-            if (includeTonOption && type == TYPE_TRANSFER) {
-                if (tonIcon == null) {
-                    final Drawable drawable = getContext().getResources().getDrawable(R.drawable.fragment).mutate();
-                    drawable.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
-                    final CombinedDrawable icon = new CombinedDrawable(Theme.createCircleDrawable(dp(40), 0xFF000000), drawable);
-                    icon.setIconSize(dp(24), dp(24));
-                    tonIcon = icon;
-                }
-                items.add(Item.asCustomUser(2, tonIcon, getString(R.string.Gift2SendViaFragment), tonDays > 0 ? formatPluralString("Gift2ExportTONUnlocksIn", tonDays) : ""));
-            }
             final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(UserConfig.getInstance(currentAccount).getClientUserId());
             if (userFull == null) {
                 MessagesController.getInstance(currentAccount).loadFullUser(UserConfig.getInstance(currentAccount).getCurrentUser(), 0, true);

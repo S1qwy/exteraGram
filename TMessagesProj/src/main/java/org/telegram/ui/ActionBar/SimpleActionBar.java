@@ -482,7 +482,8 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             final float sk = s * (1f - a);
             final float inset = dp(12) * (1f - sk);
             final float hh = half * lerp(0.85f, 1f, sk);
-            final float right = getWidth() - p - (searchCloseCircle ? half * 2 + p : 0);
+            final float padding = dp(6);
+            final float right = getWidth() - padding - (searchCloseCircle ? half * 2 + padding : 0);
             rect.set(getSearchPillLeft() + inset, cy - hh, right - inset, cy + hh);
             return sk;
         }

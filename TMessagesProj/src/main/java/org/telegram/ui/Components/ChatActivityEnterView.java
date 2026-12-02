@@ -4983,10 +4983,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                     dictHoldIcon.setBounds(cx - h, cy - h, cx + h, cy + h);
                     dictHoldIcon.draw(canvas);
                 } else if (audioVideoButtonContainerForbidden) {
-                    tmpRectF.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                    tmpRectF.inset(dp(7.5f), dp(7.5f));
+                    int inset = dp(7.5f);
                     Drawable d = getCurrentState() == State.VIDEO ? cameraOutline : micOutline;
-                    d.setBounds(tmpRectF);
+                    d.setBounds(inset, inset, getMeasuredWidth() - inset, getMeasuredHeight() - inset);
                     d.draw(canvas);
                 } else {
                     super.draw(canvas);

@@ -10210,7 +10210,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             pipVideoOverlayAnimateFlag = false;
 
             if (!ExteraConfig.getPauseOnMinimizeVideo()) {
-                switchToPip(false);
+                switchToPip();
             }
         }
     }
@@ -11149,9 +11149,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         if (videoSubtitlesView != null) {
             videoSubtitlesView.bringToFront();
         }
-        if (pipPlaceholderView != null) {
-            pipPlaceholderView.bringToFront();
-        }
         if (flashView != null) {
             flashView.bringToFront();
         }
@@ -11864,9 +11861,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         videoSubtitlesView = VideoSubtitlesHelper.createSubtitlesView(parentActivity);
         aspectRatioFrameLayout.addView(videoSubtitlesView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 16, 0, 16, 16));
         updateVideoSubtitlesMaxWidth(0);
-
-        pipPlaceholderView = new View(parentActivity);
-        aspectRatioFrameLayout.addView(pipPlaceholderView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
         if (sendPhotoType == SELECT_TYPE_AVATAR) {
             flashView = new View(parentActivity);
@@ -20777,7 +20771,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
                 if (!cancelled && (dy > getContainerViewHeight() / 6.0f || dy > AndroidUtilities.getPixelsInCM(0.4f, false) && Math.abs(velY) >= AppUtils.getSwipeVelocity())) {
                     if (enableSwipeToPiP() && (dragY - ev.getY() > 0)) {
-                        switchToPip(true);
+                        switchToPip();
                     } else {
                         closePhoto(true, false);
                     }

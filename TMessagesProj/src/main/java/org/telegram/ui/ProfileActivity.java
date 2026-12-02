@@ -11011,10 +11011,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             BaseFragment previousFragment = parentLayout.getFragmentStack().size() > 1 ? parentLayout.getFragmentStack().get(parentLayout.getFragmentStack().size() - 2) : null;
             if (previousFragment instanceof ChatActivity) {
                 ChatAvatarContainer avatarContainer = ((ChatActivity) previousFragment).getAvatarContainer();
-                AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
-                    prevAvatarTranslation = ViewPositionWatcher.computeXCoordinateInParent(avatarContainer.avatarImageView, (ViewGroup) previousFragment.fragmentView);
-                    fixAvatarImageInCenter();
-                });
                 if (avatarContainer.getTitleTextView() != null) {
                     transitionTitleText = avatarContainer.getTitleTextView();
                     if (playProfileAnimation != 2) {

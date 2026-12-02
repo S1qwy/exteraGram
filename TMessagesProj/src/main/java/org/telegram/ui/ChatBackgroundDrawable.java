@@ -112,9 +112,7 @@ public class ChatBackgroundDrawable extends Drawable {
                 EmojiThemes.loadWallpaperImage(UserConfig.selectedAccount, wallPaper.id, wallPaper, result -> {
                     motionBackgroundDrawable.setPatternBitmap(wallPaper.settings.intensity, result.bitmap);
                     motionBackgroundDrawable.setPatternColorFilter(motionBackgroundDrawable.getPatternColor());
-                    if (parent != null) {
-                        parent.invalidate();
-                    }
+                    invalidateSelf();
                 });
             }
         } else {
