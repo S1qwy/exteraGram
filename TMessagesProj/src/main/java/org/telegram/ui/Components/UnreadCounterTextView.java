@@ -87,18 +87,7 @@ public class UnreadCounterTextView extends View {
         textLayoutOut = textLayout;
         iconOut = icon;
         layoutPaint.setTypeface(AndroidUtilities.bold());
-
-        int maxWidth = AndroidUtilities.displaySize.x - horizontalPadding * 2;
-        if (singleLine) {
-            layoutTextWidth = (int) Math.ceil(layoutPaint.measureText(text, 0, text.length()));
-        } else {
-            layoutTextWidth = 0;
-            StaticLayout temp = new StaticLayout(text, layoutPaint, maxWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-            for (int i = 0; i < Math.min(temp.getLineCount(), maxLines); i++) {
-                layoutTextWidth = Math.max(layoutTextWidth, (int) Math.ceil(temp.getLineWidth(i)));
-            }
-        }
-
+        layoutTextWidth = (int) Math.ceil(Layout.getDesiredWidth(text, layoutPaint));
         icon = null;
         textLayout = StaticLayoutEx.createStaticLayout(text, layoutPaint, layoutTextWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false, TextUtils.TruncateAt.END, layoutTextWidth, maxLines, false);
         setContentDescription(text);
@@ -126,18 +115,7 @@ public class UnreadCounterTextView extends View {
         lastText = text;
 
         layoutPaint.setTypeface(AndroidUtilities.bold());
-
-        int maxWidth = AndroidUtilities.displaySize.x - horizontalPadding * 2;
-        if (singleLine) {
-            layoutTextWidth = (int) Math.ceil(layoutPaint.measureText(text, 0, text.length()));
-        } else {
-            layoutTextWidth = 0;
-            StaticLayout temp = new StaticLayout(text, layoutPaint, maxWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-            for (int i = 0; i < Math.min(temp.getLineCount(), maxLines); i++) {
-                layoutTextWidth = Math.max(layoutTextWidth, (int) Math.ceil(temp.getLineWidth(i)));
-            }
-        }
-
+        layoutTextWidth = (int) Math.ceil(Layout.getDesiredWidth(text, layoutPaint));
         icon = null;
         textLayout = StaticLayoutEx.createStaticLayout(text, layoutPaint, layoutTextWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false, TextUtils.TruncateAt.END, layoutTextWidth, maxLines, false);
         setContentDescription(text);
@@ -151,17 +129,7 @@ public class UnreadCounterTextView extends View {
         lastText = text;
 
         layoutPaint.setTypeface(null);
-        int maxWidth = AndroidUtilities.displaySize.x - horizontalPadding * 2;
-        if (singleLine) {
-            layoutTextWidth = (int) Math.ceil(layoutPaint.measureText(text, 0, text.length()));
-        } else {
-            layoutTextWidth = 0;
-            StaticLayout temp = new StaticLayout(text, layoutPaint, maxWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-            for (int i = 0; i < Math.min(temp.getLineCount(), maxLines); i++) {
-                layoutTextWidth = Math.max(layoutTextWidth, (int) Math.ceil(temp.getLineWidth(i)));
-            }
-        }
-
+        layoutTextWidth = (int) Math.ceil(Layout.getDesiredWidth(text, layoutPaint));
         icon = null;
         textLayout = StaticLayoutEx.createStaticLayout(text, layoutPaint, layoutTextWidth + 1, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false, TextUtils.TruncateAt.END, layoutTextWidth + 1, maxLines, false);
         setContentDescription(text);
@@ -175,17 +143,7 @@ public class UnreadCounterTextView extends View {
         lastText = text;
 
         layoutPaint.setTypeface(null);
-        int maxWidth = AndroidUtilities.displaySize.x - horizontalPadding * 2;
-        if (singleLine) {
-            layoutTextWidth = (int) Math.ceil(layoutPaint.measureText(text, 0, text.length()));
-        } else {
-            layoutTextWidth = 0;
-            StaticLayout temp = new StaticLayout(text, layoutPaint, maxWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-            for (int i = 0; i < Math.min(temp.getLineCount(), maxLines); i++) {
-                layoutTextWidth = Math.max(layoutTextWidth, (int) Math.ceil(temp.getLineWidth(i)));
-            }
-        }
-
+        layoutTextWidth = (int) Math.ceil(Layout.getDesiredWidth(text, layoutPaint));
         this.icon = icon;
         textLayout = StaticLayoutEx.createStaticLayout(text, layoutPaint, layoutTextWidth + 1, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false, TextUtils.TruncateAt.END, layoutTextWidth + 1, maxLines, false);
         setContentDescription(text);

@@ -12,7 +12,11 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
+    <string name="exteraAppName" translatable="false">S1qwy Messenger</string>
+    <string name="ForkCheckForUpdates">Check for updates</string>
+    <string name="ForkBasedOnExteraGram">Based on exteraGram</string>
+    <string name="ForkUpdateCheckFailed">Could not check for updates. Please try again later.</string>
+    <string name="ForkUpdateDownloadFailed">Could not download or open the update. Please try again later.</string>
     <string name="Preferences">exteraGram Preferences</string>
 
     <!-- Main Menu -->

@@ -420,6 +420,13 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
         checkCloseButtonVisible();
     }
 
+    private long closeButtonHideDuration = -1;
+
+    /** A quicker fade for the clear button when it hides (e.g. as search closes); showing keeps the usual timing. */
+    public void setCloseButtonHideDuration(long duration) {
+        closeButtonHideDuration = duration;
+    }
+
     public void showPillStack() {
         this.showPillStack = true;
         updatePillStack(true);
@@ -509,7 +516,12 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
     }
 
     private void checkCloseButtonVisible() {
-        animatorCloseIconVisible.setValue(closeButtonForcedVisible || editText.length() > 0, true);
+        final boolean visible = closeButtonForcedVisible || editText.length() > 0;
+        if (closeButtonHideDuration > 0 && visible != animatorCloseIconVisible.getValue()) {
+            animatorCloseIconVisible.setDuration(visible ? 380 : closeButtonHideDuration);
+            animatorCloseIconVisible.setInterpolator(visible ? CubicBezierInterpolator.EASE_OUT_QUINT : CubicBezierInterpolator.EASE_OUT);
+        }
+        animatorCloseIconVisible.setValue(visible, true);
     }
 
     @Override

@@ -44,3 +44,6 @@ API_KEYS*
 **.project
 **/.settings
 **.classpath
+
+/S1qwyMessenger.p12
+/TMessagesProj/google-services.json

@@ -177,7 +177,7 @@ public class ApplicationLoader extends Application implements Provider {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        return new File("/data/data/com.exteragram.messenger/files");
+        return new File(applicationContext.getApplicationInfo().dataDir, "files");
     }
 
     public static File getFilesDirFixed(String child) {
@@ -268,6 +268,7 @@ public class ApplicationLoader extends Application implements Provider {
             if (user != null) {
                 MessagesController.getInstance(a).putUser(user, true);
                 SendMessagesHelper.getInstance(a).checkUnsentMessages();
+                FeedReports.resume(a);
             }
         }
         checkProxyForNetworkState();

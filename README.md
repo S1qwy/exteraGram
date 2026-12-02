@@ -24,7 +24,7 @@
 - Material You themes, icon packs and alternative app icons.
 - A long list of interface and chat options that the official client does not have.
 
-Releases are published in [@exteraReleases](https://t.me/exteraReleases).
+Releases and APKs are available on [GitHub](https://github.com/S1qwy/exteraGram/releases). The app checks for new releases from **Settings → Check for updates**.
 
 ## Editions
 
@@ -49,28 +49,17 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 1. Clone the repository with its submodules:
    ```bash
-   git clone --recursive --shallow-submodules https://github.com/exteraSquad/exteraGram.git
+   git clone --recursive --shallow-submodules https://github.com/S1qwy/exteraGram.git
    ```
    If you cloned without `--recursive`:
    ```bash
    git submodule update --init --recursive --depth=1
    ```
-2. Create a file named `API_KEYS` in the repository root:
-   ```
-   APP_ID = 123456
-   APP_HASH = "abcdef0123456789abcdef0123456789"
-   MAPS_V2_API = your-google-maps-key
-
-   SIGNING_KEY_PASSWORD = key-password
-   SIGNING_KEY_ALIAS = key-alias
-   SIGNING_KEY_STORE_PASSWORD = keystore-password
-   ```
-   Get your own `APP_ID` and `APP_HASH` at <https://core.telegram.org/api/obtaining_api_id> and a
-   Maps key in the [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials).
-   Do not ship builds with someone else's keys.
-3. [Generate a signing key](https://developer.android.com/studio/publish/app-signing#generate-key)
-   and save the keystore as `TMessagesProj/config/exteraGram.jks`. Debug builds are signed with it
-   too.
+2. Set `S1QWY_API_KEYS_FILE` to the path of a local properties file containing `APP_ID` and `APP_HASH`.
+   Obtain your own pair from [Telegram](https://core.telegram.org/api/obtaining_api_id). `MAPS_V2_API` is optional.
+   To enable Firebase services, place the configuration for `io.github.s1qwy.messenger` at `TMessagesProj/google-services.json`.
+3. Set `S1QWY_KEYSTORE_FILE` and `S1QWY_KEYSTORE_PASSWORD` to the path and password of your release keystore.
+   The signing alias is `s1qwy-release`. Keep the same keystore for subsequent app releases.
 4. Build:
    ```bash
    ./gradlew :TMessagesProj:assembleFullArm64Debug
@@ -80,6 +69,13 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a prebuilt plugin
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
+
+## Publishing an update
+
+Increase `APP_VERSION_CODE` in `gradle.properties`, build the release, then attach the APK to a published GitHub
+Release with a tag such as `v13.4.0`. Keep the generated APK filename. It contains the build variant and the
+installed Android version code, which the updater uses to find the matching APK. The app verifies the package,
+version and signing certificate before handing the update to Android's installer.
 
 ## Translations
 
