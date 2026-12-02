@@ -1079,6 +1079,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         }
 
+        default void onParentTabAppear() {
+        }
+
         default void updateMainTabsVisibility() {
 
         }

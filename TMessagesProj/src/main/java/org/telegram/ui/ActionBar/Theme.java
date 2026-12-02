@@ -6359,7 +6359,7 @@ public class Theme {
             reloadPatterns |= MonetAccentHelper.refresh(themeInfo);
         }
         if (reloadPatterns) {
-            PatternsLoader.createLoader(true);
+            reloadWallpaper(true);
         }
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.themeListUpdated);
     }

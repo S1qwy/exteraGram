@@ -24,7 +24,7 @@
 - Material You themes, icon packs and alternative app icons.
 - A long list of interface and chat options that the official client does not have.
 
-Releases and APKs are available on [GitHub](https://github.com/S1qwy/exteraGram/releases). The app checks for new releases from **Settings → Check for updates**.
+The app checks [GitHub Releases](https://github.com/S1qwy/exteraGram/releases) from **Settings → S1qwy Messenger → Check for updates**.
 
 ## Editions
 
@@ -40,8 +40,8 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 ### Requirements
 
-- Android Studio with support for Android Gradle Plugin 9.1, or just JDK 17 and the command line
-- Android SDK 36 and NDK 29.0.14206865
+- Android Studio with support for Android Gradle Plugin 9.5, or just JDK 17 and the command line
+- Android SDK platforms 36 and 37.0, Build Tools 36.0.0, NDK 29.0.14206865, and NDK 28.2.13676358 for Media3
 - Python 3.11 for the `full` flavor, on `PATH` as `python3.11` or set as `python.build` in
   `local.properties`
 
