@@ -23,8 +23,13 @@ foreach(shim
     string(REPLACE "|" ";" shim_parts ${shim})
     list(GET shim_parts 0 shim_link)
     list(GET shim_parts 1 shim_target)
-    if (NOT EXISTS ${WEBRTC_SHIMS}/${shim_link})
-        file(CREATE_LINK ${CMAKE_HOME_DIRECTORY}/${shim_target} ${WEBRTC_SHIMS}/${shim_link} SYMBOLIC)
+    set(shim_source "${CMAKE_HOME_DIRECTORY}/${shim_target}")
+    set(shim_destination "${WEBRTC_SHIMS}/${shim_link}")
+    if (CMAKE_HOST_WIN32)
+        # A regular Windows account can copy these include trees without symlink privileges.
+        file(COPY "${shim_source}/" DESTINATION "${shim_destination}" PATTERN ".git" EXCLUDE)
+    elseif (NOT EXISTS "${shim_destination}")
+        file(CREATE_LINK "${shim_source}" "${shim_destination}" SYMBOLIC)
     endif()
 endforeach()
 
