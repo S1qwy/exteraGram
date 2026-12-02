@@ -1,20 +1,13 @@
-<p align="center">
-  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="exteraGram">
-</p>
-
-<h1 align="center">exteraGram</h1>
+<h1 align="center">S1qwy Messenger</h1>
 
 <p align="center">
-  A third-party Telegram client for Android, built on the
-  <a href="https://github.com/DrKLO/Telegram">official sources</a>.
+  An unofficial Telegram client for Android based on
+  <a href="https://github.com/exteraSquad/exteraGram">exteraGram</a> and the
+  <a href="https://github.com/TelegramMessenger/Telegram-Android">official Telegram Android sources</a>.
 </p>
 
 <p align="center">
-  <a href="https://t.me/exteraGram"><img src="https://img.shields.io/badge/Channel-Telegram-blue.svg" alt="Channel"></a>
-  <a href="https://t.me/exteraChat"><img src="https://img.shields.io/badge/Chat-Telegram-blue.svg" alt="Chat"></a>
-  <a href="https://t.me/exteraReleases"><img src="https://img.shields.io/badge/Download-Telegram-blue.svg" alt="Download"></a>
-  <a href="https://crowdin.com/project/exteralocales"><img src="https://img.shields.io/badge/Translate-Crowdin-green.svg" alt="Crowdin"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-orange.svg" alt="License"></a>
+  <a href="https://github.com/S1qwy/exteraGram/releases/latest">Download the latest APK</a>
 </p>
 
 ## What it adds
@@ -62,10 +55,10 @@ ARM build. `beta` is a universal ARM build with beta naming.
    The signing alias is `s1qwy-release`. Keep the same keystore for subsequent app releases.
 4. Build:
    ```bash
-   ./gradlew :TMessagesProj:assembleFullArm64Debug
+   ./gradlew :TMessagesProj:assembleLiteArm64Release
    ```
    The APK appears in `TMessagesProj/build/outputs/apk/`. Other variants follow the same pattern:
-   `assembleLiteArm64Release`, `assembleFullAfatRelease`, `assembleFullBetaDebug`.
+   `assembleFullArm64Release`, `assembleFullAfatRelease`, `assembleFullBetaDebug`.
 
 A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a prebuilt plugin
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
